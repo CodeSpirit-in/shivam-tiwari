@@ -3,22 +3,10 @@ import { ArrowLeft } from "lucide-react";
 import { Navbar } from "@/components/Navbar";
 import { ProjectCard } from "@/components/ProjectCard";
 import { projects } from "@/lib/projects-data";
+import { projectsHead } from "@/lib/seo";
 
 export const route = createFileRoute("/projects")({
-  head: () => ({
-    meta: [
-      { title: "Projects — Shivam Tiwari" },
-      {
-        name: "description",
-        content: "Featured apps by Shivam Tiwari — CodeSpirit, ExpertKaro, MicroKahani, AccessWay, and Vithopia.",
-      },
-      { property: "og:title", content: "Featured Apps — Shivam Tiwari" },
-      {
-        property: "og:description",
-        content: "Explore the featured app projects built by Shivam Tiwari.",
-      },
-    ],
-  }),
+  head: projectsHead,
   component: ProjectsPage,
 });
 

@@ -7,6 +7,8 @@ import {
   HeadContent,
   type ErrorComponentProps,
 } from "@tanstack/react-router";
+import { Footer } from "@/components/Footer";
+import { InteractiveEffects } from "@/components/InteractiveEffects";
 import { Toaster } from "@/components/ui/sonner";
 
 import appCss from "../styles.css?url";
@@ -73,18 +75,8 @@ export const route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
     meta: [
       { charSet: "utf-8" },
       { name: "viewport", content: "width=device-width, initial-scale=1" },
-      { title: "Shivam Tiwari's Portfolio" },
-      { name: "description", content: "Glow Portfolio is a professional, visually appealing online resume and portfolio showcasing your skills and projects." },
-      { name: "author", content: "Lovable" },
-      { property: "og:title", content: "Shivam Tiwari's Portfolio" },
-      { property: "og:description", content: "Glow Portfolio is a professional, visually appealing online resume and portfolio showcasing your skills and projects." },
-      { property: "og:type", content: "website" },
-      { name: "twitter:card", content: "summary" },
-      { name: "twitter:site", content: "@Lovable" },
-      { name: "twitter:title", content: "Shivam Tiwari's Portfolio" },
-      { name: "twitter:description", content: "Glow Portfolio is a professional, visually appealing online resume and portfolio showcasing your skills and projects." },
-      { property: "og:image", content: "https://pub-bb2e103a32db4e198524a2e9ed8f35b4.r2.dev/a165d3d5-5590-4fa1-bba3-eda1b415cbed/id-preview-15d090d8--1398c8ce-8adc-4346-a105-00cb688a598f.lovable.app-1779269539810.png" },
-      { name: "twitter:image", content: "https://pub-bb2e103a32db4e198524a2e9ed8f35b4.r2.dev/a165d3d5-5590-4fa1-bba3-eda1b415cbed/id-preview-15d090d8--1398c8ce-8adc-4346-a105-00cb688a598f.lovable.app-1779269539810.png" },
+      { title: "Shivam Tiwari - Software Engineer" },
+      { name: "author", content: "Shivam Tiwari" },
     ],
     links: [
       { rel: "stylesheet", href: appCss },
@@ -114,6 +106,8 @@ function RootComponent() {
   return (
     <QueryClientProvider client={queryClient}>
       <Outlet />
+      <Footer />
+      <InteractiveEffects />
       <Toaster richColors position="top-right" />
     </QueryClientProvider>
   );

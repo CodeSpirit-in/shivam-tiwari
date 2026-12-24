@@ -9,4 +9,7 @@ if (!rootElement) {
   throw new Error("Root element not found");
 }
 
+// The router renders its own head tags, so drop the prerendered copies (see seo-plugin.ts).
+document.querySelectorAll("[data-seo]").forEach((element) => element.remove());
+
 createRoot(rootElement).render(<RouterProvider router={getRouter()} />);

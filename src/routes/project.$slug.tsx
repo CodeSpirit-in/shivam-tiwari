@@ -2,24 +2,19 @@ import { createFileRoute, Link } from "@tanstack/react-router";
 import { ArrowLeft, ArrowUpRight } from "lucide-react";
 import { Navbar } from "@/components/Navbar";
 import { ProjectArtwork } from "@/components/ProjectArtwork";
-import { getProjectBySlug, projects } from "@/lib/projects-data";
+import { getProjectBySlug } from "@/lib/projects-data";
+import { projectHead } from "@/lib/seo";
 
 export const route = createFileRoute("/project/$slug")({
   head: ({ params }) => {
     const project = getProjectBySlug(params.slug);
 
+    if (project) return projectHead(project);
     return {
-      meta: project
-        ? [
-            { title: `${project.name} — Shivam Tiwari` },
-            { name: "description", content: project.summary },
-            { property: "og:title", content: project.name },
-            { property: "og:description", content: project.summary },
-          ]
-        : [
-            { title: "Project — Shivam Tiwari" },
-            { name: "description", content: "Project details from Shivam Tiwari's portfolio." },
-          ],
+      meta: [
+        { title: "Project not found - Shivam Tiwari" },
+        { name: "robots", content: "noindex" },
+      ],
     };
   },
   component: ProjectDetailPage,
@@ -78,7 +73,7 @@ function ProjectDetailPage() {
 
           <div className="grid gap-8 lg:grid-cols-[1.15fr_0.85fr] items-start">
             <div className="space-y-6">
-              <div className="rounded-[2px] border border-white/10 bg-white/5 p-6 md:p-8 shadow-lg">
+              <div className="fx-card rounded-[2px] border border-white/10 bg-white/5 p-6 md:p-8 shadow-lg">
                 <h2 className="text-sm font-bold uppercase tracking-[0.16em] text-[#c084fc] mb-4">About this project</h2>
                 <p className="text-base leading-8 text-white/75">{project.summary}</p>
               </div>
@@ -86,13 +81,13 @@ function ProjectDetailPage() {
               {(project.problem || project.solution) && (
                 <div className="grid gap-6 lg:grid-cols-2">
                   {project.problem && (
-                    <div className="rounded-[2px] border border-white/10 bg-white/5 p-6 md:p-8 shadow-lg">
+                    <div className="fx-card rounded-[2px] border border-white/10 bg-white/5 p-6 md:p-8 shadow-lg">
                       <h2 className="text-sm font-bold uppercase tracking-[0.16em] text-white/70 mb-4">The problem</h2>
                       <p className="text-base leading-8 text-white/75">{project.problem}</p>
                     </div>
                   )}
                   {project.solution && (
-                    <div className="rounded-[2px] border border-white/10 bg-white/5 p-6 md:p-8 shadow-lg">
+                    <div className="fx-card rounded-[2px] border border-white/10 bg-white/5 p-6 md:p-8 shadow-lg">
                       <h2 className="text-sm font-bold uppercase tracking-[0.16em] text-white/70 mb-4">The solution</h2>
                       <p className="text-base leading-8 text-white/75">{project.solution}</p>
                     </div>
@@ -100,7 +95,7 @@ function ProjectDetailPage() {
                 </div>
               )}
 
-              <div className="rounded-[2px] border border-white/10 bg-gradient-to-br from-white/5 to-white/3 p-6 md:p-8 shadow-lg">
+              <div className="fx-card rounded-[2px] border border-white/10 bg-gradient-to-br from-white/5 to-white/3 p-6 md:p-8 shadow-lg">
                 <h2 className="text-xl font-bold uppercase tracking-[0.12em] text-white/90 mb-6">Key highlights</h2>
                 <ul className="space-y-4">
                   {project.points.map((point) => (
@@ -113,7 +108,7 @@ function ProjectDetailPage() {
               </div>
 
               {project.details && project.details.length > 0 && (
-                <div className="rounded-[2px] border border-white/10 bg-white/5 p-6 md:p-8 shadow-lg">
+                <div className="fx-card rounded-[2px] border border-white/10 bg-white/5 p-6 md:p-8 shadow-lg">
                   <h2 className="text-xl font-bold uppercase tracking-[0.12em] text-white/90 mb-6">What I delivered</h2>
                   <ul className="space-y-4">
                     {project.details.map((detail) => (
@@ -127,7 +122,7 @@ function ProjectDetailPage() {
               )}
 
               {project.architecture && project.architecture.length > 0 && (
-                <div className="rounded-[2px] border border-white/10 bg-white/5 p-6 md:p-8 shadow-lg">
+                <div className="fx-card rounded-[2px] border border-white/10 bg-white/5 p-6 md:p-8 shadow-lg">
                   <h2 className="text-xl font-bold uppercase tracking-[0.12em] text-white/90 mb-6">Architecture & systems</h2>
                   <ul className="space-y-4">
                     {project.architecture.map((item) => (
@@ -141,7 +136,7 @@ function ProjectDetailPage() {
               )}
 
               {project.contributions && project.contributions.length > 0 && (
-                <div className="rounded-[2px] border border-white/10 bg-white/5 p-6 md:p-8 shadow-lg">
+                <div className="fx-card rounded-[2px] border border-white/10 bg-white/5 p-6 md:p-8 shadow-lg">
                   <h2 className="text-xl font-bold uppercase tracking-[0.12em] text-white/90 mb-6">My contributions</h2>
                   <ul className="space-y-4">
                     {project.contributions.map((item) => (
@@ -154,7 +149,7 @@ function ProjectDetailPage() {
                 </div>
               )}
 
-              <div className="rounded-[2px] border border-white/10 bg-white/5 p-6 md:p-8 shadow-lg">
+              <div className="fx-card rounded-[2px] border border-white/10 bg-white/5 p-6 md:p-8 shadow-lg">
                 <h2 className="text-sm font-bold uppercase tracking-[0.16em] text-white/70 mb-4">Links</h2>
                 <div className="flex flex-col gap-3">
                   {project.links.map((link) => (
@@ -163,7 +158,7 @@ function ProjectDetailPage() {
                       href={link.href}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="rounded-[2px] border border-[#a855f7]/30 bg-[#7c3aed]/10 hover:bg-[#7c3aed]/20 px-4 py-3 text-sm font-semibold uppercase tracking-[0.12em] text-[#d8b4fe] inline-flex items-center justify-between transition-colors"
+                      className="fx-btn rounded-[2px] border border-[#a855f7]/30 bg-[#7c3aed]/10 hover:bg-[#7c3aed]/20 px-4 py-3 text-sm font-semibold uppercase tracking-[0.12em] text-[#d8b4fe] inline-flex items-center justify-between transition-colors"
                     >
                       <span className="flex items-center gap-2">
                         <link.icon className="size-4" />
@@ -178,7 +173,7 @@ function ProjectDetailPage() {
               {project.stats && project.stats.length > 0 && (
                 <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
                   {project.stats.map((stat) => (
-                    <div key={stat.label} className="rounded-[2px] border border-white/10 bg-white/5 p-5 text-center">
+                    <div key={stat.label} className="fx-card rounded-[2px] border border-white/10 bg-white/5 p-5 text-center">
                       <div className="text-3xl md:text-4xl font-black text-[#c084fc]">{stat.value}</div>
                       <div className="mt-2 text-[10px] uppercase tracking-[0.28em] text-white/50 font-semibold">{stat.label}</div>
                     </div>
@@ -190,7 +185,7 @@ function ProjectDetailPage() {
             <div className="space-y-6 lg:sticky lg:top-24">
               <ProjectArtwork project={project} className="w-full shadow-[0_28px_120px_rgba(0,0,0,0.34)] rounded-[2rem]" />
 
-              <div className="rounded-[2px] border border-white/10 bg-white/5 p-6 md:p-7 shadow-lg">
+              <div className="fx-card rounded-[2px] border border-white/10 bg-white/5 p-6 md:p-7 shadow-lg">
                 <h2 className="text-sm font-bold uppercase tracking-[0.16em] text-white/70 mb-4">Tools of the trade</h2>
                 <div className="grid grid-cols-2 gap-2 sm:grid-cols-3">
                   {project.tech.map((tech) => (
@@ -201,7 +196,7 @@ function ProjectDetailPage() {
                 </div>
               </div>
 
-              <div className="rounded-[2px] border border-white/10 bg-white/5 p-6 md:p-7 shadow-lg">
+              <div className="fx-card rounded-[2px] border border-white/10 bg-white/5 p-6 md:p-7 shadow-lg">
                 <h2 className="text-sm font-bold uppercase tracking-[0.16em] text-white/70 mb-4">Technology</h2>
                 <div className="flex flex-wrap gap-2">
                   {project.tech.map((tech) => (

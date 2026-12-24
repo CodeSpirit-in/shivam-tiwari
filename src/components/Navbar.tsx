@@ -1,5 +1,5 @@
 import { Link } from "@tanstack/react-router";
-import shivam from "@/assets/shivam.png";
+import shivam from "@/assets/shivam.webp";
 
 const nav = [
   { href: "/#about", label: "About" },
@@ -32,7 +32,7 @@ export function Navbar() {
           href="/Shivam_Tiwari_Resume.pdf"
           target="_blank"
           rel="noopener noreferrer"
-          className="rounded-[2px] border border-white/15 bg-white/8 hover:bg-white/12 px-4 py-2 text-sm font-semibold uppercase tracking-[0.15em] text-white/85 transition-colors"
+          className="fx-btn rounded-[2px] border border-white/15 bg-white/8 hover:bg-white/12 px-4 py-2 text-sm font-semibold uppercase tracking-[0.15em] text-white/85 transition-colors"
         >
           Resume
         </a>

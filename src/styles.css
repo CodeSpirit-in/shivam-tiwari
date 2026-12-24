@@ -142,3 +142,390 @@
     color: var(--foreground);
   }
 }
+
+/* Pointer effects: InteractiveEffects.tsx sets the custom properties and data attributes. */
+@layer components {
+  .fx-card,
+  .fx-btn {
+    position: relative;
+  }
+
+  .fx-card {
+    transform: perspective(1000px) rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg));
+    transition:
+      transform 0.25s ease-out,
+      scale 0.2s ease-out,
+      border-color 0.3s,
+      box-shadow 0.3s,
+      background-color 0.3s;
+  }
+
+  .fx-card[data-active] {
+    border-color: oklch(0.72 0.2 295 / 0.85);
+    box-shadow: 0 22px 70px -14px oklch(0.72 0.2 295 / 0.6);
+  }
+
+  .fx-btn {
+    transition:
+      translate 0.2s ease-out,
+      scale 0.2s ease-out,
+      border-color 0.2s,
+      background-color 0.2s,
+      box-shadow 0.2s;
+  }
+
+  .fx-card::before,
+  .fx-card::after,
+  .fx-btn::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
+    pointer-events: none;
+    opacity: 0;
+  }
+
+  .fx-card::before {
+    background: radial-gradient(
+      440px circle at var(--mx, 50%) var(--my, 50%),
+      oklch(0.72 0.2 295 / 0.36),
+      transparent 70%
+    );
+    transition: opacity 0.35s;
+  }
+
+  .fx-card[data-active]::before {
+    opacity: 1;
+  }
+
+  .fx-card::after,
+  .fx-btn::after {
+    background: var(--purple-glow);
+  }
+
+  .fx-card[data-pressed] {
+    scale: 0.985;
+  }
+
+  .fx-btn[data-pressed] {
+    scale: 0.96;
+  }
+
+  .text-shimmer span {
+    font-weight: inherit;
+  }
+
+  @media (hover: hover) {
+    .fx-btn:hover {
+      translate: 0 -2px;
+      border-color: oklch(0.72 0.2 295 / 0.6);
+      box-shadow: 0 8px 24px -10px oklch(0.72 0.2 295 / 0.6);
+    }
+  }
+
+  .fx-glow {
+    position: fixed;
+    top: -260px;
+    left: -260px;
+    z-index: 40;
+    width: 520px;
+    height: 520px;
+    background: radial-gradient(circle, oklch(0.72 0.2 295 / 0.24), transparent 65%);
+    pointer-events: none;
+    opacity: 0;
+    transition: opacity 0.4s;
+  }
+
+  .fx-glow[data-visible] {
+    opacity: 1;
+  }
+
+  .reveal {
+    opacity: 0;
+    translate: 0 70px;
+    filter: blur(8px);
+    transition:
+      opacity 0.8s ease-out,
+      filter 0.8s ease-out,
+      clip-path 0.9s cubic-bezier(0.2, 0.7, 0.2, 1),
+      scale 0.9s cubic-bezier(0.2, 0.9, 0.25, 1.15),
+      translate 0.9s cubic-bezier(0.2, 0.9, 0.25, 1.1);
+  }
+
+  .reveal[data-from="left"] {
+    translate: -90px 30px;
+  }
+
+  .reveal[data-from="right"] {
+    translate: 90px 30px;
+  }
+
+  .reveal[data-from="zoom"] {
+    translate: 0 40px;
+    scale: 0.86;
+  }
+
+  .reveal[data-from="wipe"] {
+    translate: none;
+    clip-path: inset(0 100% 0 0);
+  }
+
+  .reveal[data-shown] {
+    opacity: 1;
+    translate: none;
+    scale: none;
+    filter: none;
+  }
+
+  .reveal[data-from="wipe"][data-shown] {
+    clip-path: inset(-20px);
+  }
+
+  .text-shimmer {
+    padding-bottom: 0.12em;
+    font-weight: 700;
+    background: linear-gradient(
+      100deg,
+      #a855f7,
+      #ec4899,
+      #fbbf24,
+      #ffffff,
+      #22d3ee,
+      #a855f7
+    );
+    background-size: 250% 100%;
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+    filter: drop-shadow(0 0 22px oklch(0.72 0.2 295 / 0.45));
+    animation: text-shimmer 7s linear infinite;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .reveal,
+    .reveal[data-from] {
+      opacity: 1;
+      translate: none;
+      scale: none;
+      filter: none;
+      clip-path: none;
+      transition: none;
+    }
+
+    .text-shimmer {
+      animation: none;
+    }
+  }
+}
+
+@keyframes text-shimmer {
+  from {
+    background-position: 0% 0;
+  }
+  to {
+    /* One full gradient tile at background-size 250%, so the loop has no jump. */
+    background-position: -166.667% 0;
+  }
+}
+
+/* Section-to-section transitions. */
+@layer components {
+  body {
+    overflow-x: clip;
+  }
+
+  /* Page-wide light that shifts to each section's accent (set in Section.tsx). */
+  .fx-ambient {
+    position: fixed;
+    inset: 0;
+    z-index: -1;
+    background-color: var(--ambient, #a855f7);
+    opacity: 0.26;
+    pointer-events: none;
+    transition: background-color 1.2s ease;
+    mask-image:
+      radial-gradient(50vmax circle at 0% 100%, #000, transparent 70%),
+      radial-gradient(42vmax circle at 100% 0%, #000, transparent 70%);
+  }
+
+  .scroll-progress {
+    position: fixed;
+    inset: 0 0 auto;
+    z-index: 60;
+    height: 3px;
+    background: linear-gradient(90deg, #a855f7, #ec4899, #fbbf24);
+    transform: scaleX(0);
+    transform-origin: left;
+    pointer-events: none;
+  }
+
+  .section-stage {
+    position: relative;
+    overflow: clip;
+  }
+
+  /* Oversized outlined section name that slides sideways behind the content. */
+  .section-stage::before {
+    content: attr(data-ghost);
+    position: absolute;
+    top: 0.12em;
+    left: 0;
+    z-index: -1;
+    font-family: var(--font-display);
+    font-size: clamp(6rem, 21vw, 19rem);
+    font-weight: 700;
+    line-height: 1;
+    text-transform: uppercase;
+    white-space: nowrap;
+    color: transparent;
+    -webkit-text-stroke: 2px var(--accent-color);
+    opacity: 0.22;
+    pointer-events: none;
+  }
+
+  .section-beam {
+    position: absolute;
+    inset: 0 0 auto;
+    height: 2px;
+    background: linear-gradient(90deg, transparent, var(--accent-color), #fff, var(--accent-color), transparent);
+    box-shadow: 0 0 28px 3px var(--accent-color);
+  }
+
+  .heading-line {
+    margin-top: 1.25rem;
+    width: 7rem;
+    height: 3px;
+    background: linear-gradient(90deg, var(--accent-color), transparent);
+    transform: scaleX(0);
+    transform-origin: left;
+    transition: transform 0.9s 0.45s cubic-bezier(0.2, 0.7, 0.2, 1);
+  }
+
+  .reveal[data-shown] .heading-line {
+    transform: none;
+  }
+
+  /* Browsers without scroll-driven animations simply show the finished state. */
+  @supports (animation-timeline: view()) {
+    @media (prefers-reduced-motion: no-preference) {
+      .scroll-progress {
+        animation-name: grow-x;
+        animation-duration: auto;
+        animation-timing-function: linear;
+        animation-timeline: scroll(root);
+      }
+
+      .section-stage {
+        view-timeline: --section block;
+      }
+
+      .section-stage::before {
+        animation-name: ghost-slide;
+        animation-duration: auto;
+        animation-timing-function: linear;
+        animation-fill-mode: both;
+        animation-timeline: --section;
+      }
+
+      .section-beam {
+        animation-name: beam-open;
+        animation-duration: auto;
+        animation-timing-function: ease-out;
+        animation-fill-mode: both;
+        animation-timeline: --section;
+        animation-range: entry 0% entry 60%;
+      }
+
+      .section-body {
+        animation-name: section-pass;
+        animation-duration: auto;
+        animation-timing-function: linear;
+        animation-fill-mode: both;
+        animation-timeline: --section;
+      }
+
+      .timeline-line {
+        transform-origin: top;
+        animation-name: grow-y;
+        animation-duration: auto;
+        animation-timing-function: linear;
+        animation-fill-mode: both;
+        animation-timeline: view();
+        animation-range: entry 20% exit 0%;
+      }
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .heading-line {
+      transform: none;
+      transition: none;
+    }
+
+    .fx-ambient {
+      transition: none;
+    }
+  }
+}
+
+@keyframes grow-x {
+  from {
+    transform: scaleX(0);
+  }
+  to {
+    transform: scaleX(1);
+  }
+}
+
+@keyframes grow-y {
+  from {
+    transform: scaleY(0);
+  }
+  to {
+    transform: scaleY(1);
+  }
+}
+
+@keyframes beam-open {
+  from {
+    transform: scaleX(0);
+    opacity: 0;
+  }
+  to {
+    transform: scaleX(1);
+    opacity: 1;
+  }
+}
+
+@keyframes ghost-slide {
+  from {
+    transform: translateX(55vw);
+  }
+  to {
+    transform: translateX(-55vw);
+  }
+}
+
+/* Each section rises into place, then sinks back as the next one takes over. */
+@keyframes section-pass {
+  entry 0% {
+    opacity: 0.2;
+    transform: translateY(90px) scale(0.9);
+    transform-origin: center top;
+  }
+  entry 60% {
+    opacity: 1;
+    transform: none;
+    transform-origin: center top;
+  }
+  exit 35% {
+    opacity: 1;
+    transform: none;
+    transform-origin: center bottom;
+  }
+  exit 100% {
+    opacity: 0.1;
+    transform: scale(0.88);
+    transform-origin: center bottom;
+  }
+}

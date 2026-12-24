@@ -1,4 +1,5 @@
 import { Section } from "./Section";
+import { Reveal } from "./Reveal";
 import microkahaniLogo from "@/assets/logo-microkahani.png";
 import tbsLogo from "@/assets/logo-tbs.png";
 import zeberLogo from "@/assets/logo-zeber.png";
@@ -160,23 +161,38 @@ const founderProjects: ExperienceItem[] = [
   },
 ];
 
-function ExperienceTimeline({ items, showDemo = false }: { items: ExperienceItem[]; showDemo?: boolean }) {
+function ExperienceTimeline({
+  items,
+  showDemo = false,
+}: {
+  items: ExperienceItem[];
+  showDemo?: boolean;
+}) {
   return (
     <div className="relative">
-      <div className="absolute left-4 md:left-6 top-2 bottom-2 w-px bg-gradient-to-b from-primary/60 via-primary/30 to-transparent" />
+      <div className="timeline-line absolute left-4 md:left-6 top-2 bottom-2 w-px bg-gradient-to-b from-primary/60 via-primary/30 to-transparent" />
 
       <div className="space-y-8">
         {items.map((exp) => (
-          <div key={`${exp.company}-${exp.role}`} className="relative pl-12 md:pl-16">
+          <Reveal
+            key={`${exp.company}-${exp.role}`}
+            from="right"
+            className="relative pl-12 md:pl-16"
+          >
             <div className="absolute left-0 md:left-2 top-8 size-8 rounded-full bg-slate-950 border border-[#a855f7]/30 shadow-[0_0_24px_rgba(167,139,250,0.35)] grid place-items-center">
               <div className="size-3 rounded-full bg-[#a855f7] shadow-[0_0_18px_rgba(167,139,250,0.6)]" />
             </div>
 
-            <div className="glass rounded-[2px] p-7 md:p-9 hover:bg-white/[0.07] transition-colors">
+            <div className="fx-card glass rounded-[2px] p-7 md:p-9 hover:bg-white/[0.07] transition-colors">
               <div className="flex flex-wrap items-start justify-between gap-4 mb-2">
                 <div className="flex items-start gap-4">
                   {exp.logo ? (
-                    <img src={exp.logo} alt={`${exp.company} logo`} className="h-12 w-auto max-w-32 object-contain" loading="lazy" />
+                    <img
+                      src={exp.logo}
+                      alt={`${exp.company} logo`}
+                      className="h-12 w-auto max-w-32 object-contain"
+                      loading="lazy"
+                    />
                   ) : (
                     <div className="size-12 rounded-[2px] border border-white/15 bg-white/8 grid place-items-center text-lg font-bold text-primary">
                       {exp.company[0]}
@@ -186,7 +202,14 @@ function ExperienceTimeline({ items, showDemo = false }: { items: ExperienceItem
                     <h3 className="text-2xl font-bold">{exp.role}</h3>
                     <div className="text-primary font-medium mt-1">
                       {exp.href ? (
-                        <a href={exp.href} target="_blank" rel="noopener noreferrer" className="hover:underline">{exp.company}</a>
+                        <a
+                          href={exp.href}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          className="hover:underline"
+                        >
+                          {exp.company}
+                        </a>
                       ) : (
                         exp.company
                       )}
@@ -216,13 +239,13 @@ function ExperienceTimeline({ items, showDemo = false }: { items: ExperienceItem
                   href={exp.href}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="mt-6 mr-auto inline-flex rounded-[2px] border border-primary/40 bg-primary/10 px-4 py-2 text-xs font-semibold uppercase tracking-[0.18em] text-primary hover:bg-primary/20 transition-colors"
+                  className="fx-btn mt-6 mr-auto inline-flex rounded-[2px] border border-primary/40 bg-primary/10 px-4 py-2 text-xs font-semibold uppercase tracking-[0.18em] text-primary hover:bg-primary/20 transition-colors"
                 >
                   View Demo
                 </a>
               )}
             </div>
-          </div>
+          </Reveal>
         ))}
       </div>
     </div>
@@ -233,8 +256,13 @@ export function Experience() {
   return (
     <Section
       id="experience"
+      accent="#f472b6"
       eyebrow="Career"
-      title={<>Experience <span className="text-primary">&</span> Achievements.</>}
+      title={
+        <>
+          Experience <span className="text-primary">&</span> Achievements.
+        </>
+      }
     >
       <ExperienceTimeline items={experiences} />
     </Section>
@@ -245,8 +273,13 @@ export function FounderProjects() {
   return (
     <Section
       id="founder-projects"
+      accent="#fbbf24"
       eyebrow="Products I founded"
-      title={<>Building <span className="text-primary">&</span> leading products.</>}
+      title={
+        <>
+          Building <span className="text-primary">&</span> leading products.
+        </>
+      }
     >
       <ExperienceTimeline items={founderProjects} showDemo />
     </Section>
